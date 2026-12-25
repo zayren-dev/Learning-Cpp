@@ -127,17 +127,17 @@ case 7:
 }
 case 8:
 {
-    long long n;                               
+    int n;                               
     cout << "Enter number (at least 3 digits): ";
     cin >> n;
 
-    long long powe = 1;              
+    int  powe = 1;              
     while (n / powe >= 10)
         powe = powe * 10;
 
     while (powe > 0) {
         if (powe >= 100) {                      
-            long long w = (n / (powe / 100)) % 1000;  
+            int w = (n / (powe / 100)) % 1000;  
             if (w == 274)      { cout << '@'; powe = powe / 1000; continue; }
             else if (w == 651) { cout << '$'; powe = powe / 1000; continue; }
             else if (w == 189) { cout << '#'; powe = powe / 1000; continue; }
