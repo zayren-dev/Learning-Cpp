@@ -148,6 +148,56 @@ case 8:
     }
     cout << endl;
     break;
+}
+case 9:
+{
+    int small, medium, large, capacity;
+    char priority;
+
+    cout << "Small inventory: ";  cin >> small;
+    cout << "Medium inventory: "; cin >> medium;
+    cout << "Large inventory: ";  cin >> large;
+    cout << "Truck capacity: ";   cin >> capacity;
+    cout << "Priority (S/M/L): "; cin >> priority;
+
+    char first, second, third;
+    if (priority == 'S')      { first = 'S'; second = 'M'; third = 'L'; }
+    else if (priority == 'M') { first = 'M'; second = 'S'; third = 'L'; }
+    else                      { first = 'L'; second = 'S'; third = 'M'; }
+
+    int takeS = 0, takeM = 0, takeL = 0;
+    int remaining = capacity;
+    int step = 1;
+
+    while (step <= 3) {
+        char type = (step == 1) ? first : (step == 2 ? second : third);
+
+        int weight, stock;
+        switch (type) {
+            case 'S': weight = 5;  stock = small;  break;
+            case 'M': weight = 12; stock = medium; break;
+            default:  weight = 20; stock = large;
+        }
+
+        int take = remaining / weight;      
+        if (take > stock) take = stock;  
+        remaining = remaining - take * weight;
+
+        switch (type) {
+            case 'S': takeS = take; small  -= take; break;
+            case 'M': takeM = take; medium -= take; break;
+            default:  takeL = take; large  -= take;
+        }
+        step++;
+    }
+
+    int total = takeS + takeM + takeL;
+    cout << "Total Packages to Include = " << total
+         << ", Small = " << takeS << ", Medium = " << takeM
+         << ", Large = " << takeL
+         << ", Total Weight = " << capacity - remaining << " kg" << endl;
+    cout << "New Inventory: Small = " << small << ", Medium = " << medium
+         << ", Large = " << large << endl;
 }}
 return 0;
 }
